@@ -91,7 +91,7 @@ own('natsuTake',s=>{const G=new T.Group(),VG=new T.Group();scene.add(G);G.add(VG
    if(ph==1&&un.hh.value>1.9){ph=2;cap('立夏 末候　いま');say('ことばは、いまの暦もそのまま。<br>竹の子は、ひと月ほどで空にとどく。',7);hint('押しつづけて、空まで')}
    if(ph==2&&un.hh.value>22&&ba.cur!='natsu')ba.set('natsu',4);if(ph==2&&un.hh.value>=TOP-.3){ph=4;hint('');say('やぶの上に出た。',6);snd.seq([293.7,329.6,440,493.9,587.3,880],.36,.28);fin(s,'natsuTake',8)}}
   const y=un.hh.value,a=ph==0?0:ss(0,1,(kx=Math.min(1,kx+dt*.4))),yy=Math.max(1.5,y-.9);camP.x+=((ptr.x*.7)-camP.x)*dt;const cy=mix(3.7,yy+ss(24,TOP,y)*.7,a);camP.y+=(cy-camP.y)*Math.min(1,dt*3);camP.z=mix(7.4,5.6,a);look.set(0,mix(3.6,Math.max(.9,y-.75)+ss(26,TOP,y)*.5+ss(2,8,y)*(1-ss(16,28,y))*1.6,a)+(camP.y-cy)*.6,0)},
- stop(){sn?.end();sn=null;ba.gr.visible=true},skip(){if(ph==0)UR.forEach((u,i)=>{if(!u.on){u.on=1;u.rp.value=1;n++}});if(ph==0&&n>=5){n=9;hint('');ph=1;wordTo('竹笋生');cap('立夏 末候　貞享暦　渋川春海')}else if(ph==1)un.hh.value=2;else if(ph==2)un.hh.value=TOP-.2}}});
+ stop(){sn?.end();sn=null;ba.gr.visible=true},skip(){if(ph==0)UR.forEach((u,i)=>{if(!u.on){u.on=1;u.rp.value=1;n++}});if(ph==0&&n>=5){n=9;hint('');ph=1;wordTo('竹笋生');cap('立夏 末候　貞享暦　渋川春海');say('春海が書いたのは、竹の子。<br>土をわって、頭を出した。',7);wait(2.6,()=>ph==1&&hint('押しつづけると、のびる'))}else if(ph==1)un.hh.value=2;else if(ph==2)un.hh.value=TOP-.2}}});
 
 // ---- 紅花栄：枯れる草から、咲く花へ。花の紅で、布を染める
 own('natsuBeni',s=>{const G=new T.Group();scene.add(G);const ba=H.ba,r=rng(22),f=M7?.6:1,nx=M7?56:104,ny=M7?84:60,CX=M7?3.9:8.6,CY=M7?6:4.7,D=tex(nx,ny),un={ds:{value:D.x},sw:{value:0},gu:{value:0}},fu={wi:{value:0},go:{value:0},sk:{value:0}};

@@ -88,3 +88,17 @@ body.gin #word span,body.gin #word .new{color:#1f1b19}body.gin #cap,body.gin #wo
 body.gin button#wb{color:#4d463e;text-shadow:0 0 8px #e2dccc}body.gin button#wb:hover{color:#111}
 body.gin #word span{transition:top 2s cubic-bezier(.5,0,.2,1),opacity 1.1s,filter 1.1s,transform 1.1s}body.gin button#wb{transition:opacity 1.6s}
 @media(max-width:700px){body.gin{--f:calc(var(--b)*2.5)}}
+
+/* 朱漆の場面（雀の巣） */
+body.shu #cap,body.shu #word em{color:#d8bd85}body.shu button#snd,body.shu button#skip,body.shu button#wb{color:#d8bd85}body.shu #hint{color:#e0c793}
+
+/* 夕日の海（去るつばめ） */
+body.yuu #cap,body.yuu #word em{color:#e2c793;text-shadow:0 0 6px rgba(20,10,20,.75)}body.yuu #word span,body.yuu #word .new{color:#fbe9c0;text-shadow:0 0 12px rgba(30,12,18,.55)}body.yuu button#snd,body.yuu button#skip,body.yuu button#wb{color:#e2c793}body.yuu #hint{color:#ead2a0}
+
+/* 雨の海（虹）・桑の葉（蚕）・紅の布（紅花） */
+body.ame #cap,body.ame #word em,body.kuwa #cap,body.kuwa #word em{color:#d9c698;text-shadow:0 0 6px rgba(6,14,16,.8)}body.ame button#snd,body.ame button#skip,body.ame button#wb,body.kuwa button#snd,body.kuwa button#skip,body.kuwa button#wb{color:#d9c698}
+body.beni #word span,body.beni #word .new{color:#fbe6b4;text-shadow:0 0 12px rgba(50,4,10,.55)}body.beni #cap,body.beni #word em{color:#f0d49c;text-shadow:0 0 6px rgba(40,4,10,.8)}body.beni button#snd,body.beni button#skip,body.beni button#wb,body.beni #hint{color:#f0d49c}body.beni #say,body.beni #cap,body.beni #word span,body.beni button{transition:color 2.5s}
+/* 桑の葉と繭：明るい糸のうえでも、文字が読めるように */
+body.kg.kuwa #cap,body.kg.kuwa #word em,body.kg.kuwa #hint{color:#f0e2bd;text-shadow:0 0 2px #120c04,0 0 4px #120c04,0 0 8px #120c04,0 0 16px rgba(18,12,4,.9)}body.kg.kuwa #word .new{color:#fff3d2;text-shadow:0 0 5px rgba(18,12,4,.75),0 0 18px rgba(18,12,4,.8)}body.kg.kuwa #say{color:#f6ecd4;text-shadow:0 0 2px #120c04,0 0 5px #120c04,0 0 10px #120c04,0 0 18px rgba(18,12,4,.9)}body.kg.kuwa button#snd,body.kg.kuwa button#skip,body.kg.kuwa button#wb{color:#f0e2bd;text-shadow:0 0 2px #120c04,0 0 5px #120c04,0 0 10px #120c04}
+/* 同じところで長くとまっているとき、「先へ」が静かに息をする */
+@keyframes iki{50%{opacity:1;color:#fff3cf;text-shadow:0 0 10px rgba(255,214,130,.95),0 0 22px rgba(255,190,90,.7),0 0 6px #000}}#skip.iki{animation:iki 3.6s ease-in-out infinite!important}
