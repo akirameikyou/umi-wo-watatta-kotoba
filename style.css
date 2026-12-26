@@ -104,3 +104,6 @@ body.kg.kuwa #cap,body.kg.kuwa #word em,body.kg.kuwa #hint{color:#f0e2bd;text-sh
 @keyframes iki{50%{opacity:1;color:#fff3cf;text-shadow:0 0 10px rgba(255,214,130,.95),0 0 22px rgba(255,190,90,.7),0 0 6px #000}}#skip.iki{animation:iki 3.6s ease-in-out infinite!important}
 /* スマホで触れたときの青い光と、長押しで文字が選ばれるのを止める */
 html{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* 表紙：読み込みのあいだ、ボタンの字が静かに息をする。押したものだけが明るく残る */
+@keyframes yomu{0%,100%{opacity:.35}50%{opacity:.85}}#cover.yomu .bs button{animation:yomu 2.8s ease-in-out infinite}#cover.osu .bs button{animation:none;opacity:.25;transition:opacity .6s}#cover.osu .bs button.eranda{opacity:1;color:#fff4cf}
+#yomu{position:absolute;left:4px;bottom:calc(100% + 10px);width:max-content;max-width:74vw;font-size:13px;letter-spacing:.14em;line-height:1.7;color:#d9c08a}
