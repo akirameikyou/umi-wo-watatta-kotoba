@@ -50,3 +50,6 @@ body:has(#ring:not([hidden])) #say{bottom:auto;top:7vh}body:has(#ring:not([hidde
 /* 雪や昼の明るい空でも読めるよう、文字のうしろをうすく暗くする */
 button#skip,button#snd,button#wb{background:linear-gradient(90deg,#d6a856,rgba(214,168,86,.15)) 0 calc(100% - 9px)/100% 1px no-repeat,radial-gradient(closest-side,rgba(7,12,28,.62),rgba(7,12,28,.4) 60%,transparent);color:#f2e2b8}
 #cap,#word em{text-shadow:0 0 3px #070c1c,0 0 6px #070c1c,0 0 12px #070c1c,0 0 20px #070c1c}#cap{color:#e0cfa6}
+
+/* 表紙：小さな副題を先に（右）、題をあとに（左）。角書きのように読みはじめ、余韻を題に残す */
+#cover{gap:26px}#cover p{order:-1;margin-top:.25em}
