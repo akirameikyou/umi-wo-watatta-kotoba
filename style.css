@@ -102,3 +102,5 @@ body.beni #word span,body.beni #word .new{color:#fbe6b4;text-shadow:0 0 12px rgb
 body.kg.kuwa #cap,body.kg.kuwa #word em,body.kg.kuwa #hint{color:#f0e2bd;text-shadow:0 0 2px #120c04,0 0 4px #120c04,0 0 8px #120c04,0 0 16px rgba(18,12,4,.9)}body.kg.kuwa #word .new{color:#fff3d2;text-shadow:0 0 5px rgba(18,12,4,.75),0 0 18px rgba(18,12,4,.8)}body.kg.kuwa #say{color:#f6ecd4;text-shadow:0 0 2px #120c04,0 0 5px #120c04,0 0 10px #120c04,0 0 18px rgba(18,12,4,.9)}body.kg.kuwa button#snd,body.kg.kuwa button#skip,body.kg.kuwa button#wb{color:#f0e2bd;text-shadow:0 0 2px #120c04,0 0 5px #120c04,0 0 10px #120c04}
 /* 同じところで長くとまっているとき、「先へ」が静かに息をする */
 @keyframes iki{50%{opacity:1;color:#fff3cf;text-shadow:0 0 10px rgba(255,214,130,.95),0 0 22px rgba(255,190,90,.7),0 0 6px #000}}#skip.iki{animation:iki 3.6s ease-in-out infinite!important}
+/* スマホで触れたときの青い光と、長押しで文字が選ばれるのを止める */
+html{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
