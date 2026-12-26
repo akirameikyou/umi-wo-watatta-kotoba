@@ -3,7 +3,7 @@ import * as T from 'three';
 import{kou}from'./kou.js';
 import{baU,skyGL}from'./ba.js';
 // 季節ごとの候。一つが壊れてもほかは動く。?pack=haru でその季節だけ読む
-const PACKS=[];{const only=new URLSearchParams(location.search).get('pack');for(const n of['haru','natsu','aki','fuyu'])if(!only||only==n)try{PACKS.push((await import('./packs/'+n+'.js')).pack)}catch(e){console.error('pack '+n,e)}for(const n of['hitotsu','hitotsu2','hitotsu3','hitotsu4','hitotsu5','hitotsu6','hitotsu7','hitotsu8','hitotsu9','hitotsu10','hitotsu11','hitotsu12','hitotsu13','hitotsu14','kogei'])try{PACKS.push((await import('./packs/'+n+'.js')).pack)}catch(e){console.error(n,e)}}
+const PACKS=[];{const only=new URLSearchParams(location.search).get('pack');for(const n of['haru','natsu','aki','fuyu'])if(!only||only==n)try{PACKS.push((await import('./packs/'+n+'.js')).pack)}catch(e){console.error('pack '+n,e)}for(const n of['hitotsu','hitotsu2','hitotsu3','hitotsu4','hitotsu5','hitotsu6','hitotsu7','hitotsu8','hitotsu9','hitotsu10','hitotsu11','hitotsu12','hitotsu13','hitotsu14','kogei','kiritori'])try{PACKS.push((await import('./packs/'+n+'.js')).pack)}catch(e){console.error(n,e)}}
 const $=i=>document.getElementById(i),cv=$('c'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'}),scene=new T.Scene(),cam=new T.PerspectiveCamera(46,1,.1,400);
 let ratio=Math.min(devicePixelRatio||1,1.5);R.outputColorSpace=T.LinearSRGBColorSpace;T.ColorManagement.enabled=false;
