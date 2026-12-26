@@ -51,5 +51,34 @@ body:has(#ring:not([hidden])) #say{bottom:auto;top:7vh}body:has(#ring:not([hidde
 button#skip,button#snd,button#wb{background:linear-gradient(90deg,#d6a856,rgba(214,168,86,.15)) 0 calc(100% - 9px)/100% 1px no-repeat,radial-gradient(closest-side,rgba(7,12,28,.62),rgba(7,12,28,.4) 60%,transparent);color:#f2e2b8}
 #cap,#word em{text-shadow:0 0 3px #070c1c,0 0 6px #070c1c,0 0 12px #070c1c,0 0 20px #070c1c}#cap{color:#e0cfa6}
 
+/* ==== 工芸の場面（蛤・霧・蚯蚓）。大きさは 17px を元に、黄金比の段（1.618 と、その平方根 1.272）で決める ==== */
+body.kg{--b:17px;--s:13.4px;--f:calc(var(--b)*4.236)}body.kg.long{--f:calc(var(--b)*3.33)}
+body.kg #word{font-family:"Shippori Mincho B1","Noto Serif JP","Yu Mincho",serif;font-weight:500;font-size:var(--f);right:clamp(24px,7.6vw,118px);top:10.6vh}
+body.kg #word span{text-shadow:none;color:#e9cf96}body.kg #word .new{color:#f6e6bd}body.kg #word .dim{opacity:.22}
+body.kg #cap{font-size:var(--s);letter-spacing:.32em;right:calc(clamp(24px,7.6vw,118px) + var(--f) + 21px);top:calc(10.6vh + .3em);color:#b9a57c;text-shadow:none}
+body.kg #word em{text-shadow:none;color:#b9a57c}
+body.kg #say{font-family:"Shippori Mincho B1","Noto Serif JP","Yu Mincho",serif;font-size:var(--b);line-height:2.3;letter-spacing:.12em;background:none;text-shadow:0 0 9px #000,0 0 3px #000;left:clamp(20px,7.6vw,118px);bottom:calc(8vh + 58px);color:#eadfc8}
+body.kg #hint{font-size:var(--s);letter-spacing:.2em;background:none;left:clamp(20px,7.6vw,118px);bottom:8vh;padding-left:calc(.9em + 34px);color:#cdb98d;text-shadow:0 0 8px #000}
+body.kg #hint:not(:empty)::before{content:"";position:absolute;left:.9em;top:50%;width:24px;height:1px;background:currentColor;transform-origin:left;animation:iki 3.4s ease-in-out infinite}
+@keyframes iki{0%,100%{transform:scaleX(.35);opacity:.45}50%{transform:scaleX(1);opacity:1}}
+/* スイッチ：字を一つか二つと、細い線だけ。押せる広さは 44px のまま */
+body.kg button#snd,body.kg button#skip,body.kg button#wb{background:none;color:#b9a57c;font-size:var(--s);letter-spacing:.3em;min-height:44px;min-width:44px;padding:0 8px;text-shadow:0 0 8px #000;transition:color .4s,opacity 1.6s}
+body.kg button#snd:hover,body.kg button#skip:hover,body.kg button#wb:hover{color:#f6e6bd}
+body.kg button#snd{font-size:0;letter-spacing:0;display:inline-flex;align-items:center;gap:9px;right:clamp(16px,7.2vw,112px);bottom:calc(8vh - 16px)}body.kg button#snd[hidden],body.kg button#skip[hidden],body.kg button#wb[hidden]{display:none}
+body.kg button#snd::before{content:"音";font-size:13.4px}body.kg button#snd::after{content:"";width:6px;height:6px;border-radius:50%;border:1px solid currentColor}body.kg button#snd[aria-pressed=true]::after{background:currentColor}
+body.kg button#skip{right:calc(clamp(16px,7.2vw,112px) + 62px);bottom:calc(8vh - 16px)}body.kg button#wb{left:calc(clamp(20px,7.6vw,118px) + .1em);top:calc(5vh + env(safe-area-inset-top))}
+/* 間：景色と言葉が変わるあいだ、道具は引っこむ */
+body.kg.ma button#snd,body.kg.ma button#skip,body.kg.ma button#wb{opacity:.16}body.kg.ma button:focus-visible{opacity:1}
+/* 紙の場面は、墨の字 */
+body.sumi #word span,body.sumi #word .new{color:#1f1d1d}body.sumi #cap,body.sumi #word em{color:#5a5349}body.sumi #say{color:#2a2726;text-shadow:0 0 10px #d9cfba,0 0 4px #d9cfba}body.sumi #hint{color:#5a5349;text-shadow:0 0 8px #d9cfba}
+body.sumi button#snd,body.sumi button#skip,body.sumi button#wb{color:#5a5349;text-shadow:0 0 8px #d9cfba}body.sumi button#snd:hover,body.sumi button#skip:hover,body.sumi button#wb:hover{color:#111}
+body.kg #end{background:linear-gradient(90deg,rgba(8,6,8,.9),rgba(8,6,8,.76) 62%,transparent)}body.kg #end b{color:#e8674a;font-weight:500}
+body.sumi #end{background:linear-gradient(90deg,rgba(217,207,186,.95),rgba(217,207,186,.86) 62%,transparent);color:#2a2726}body.sumi #end td,body.sumi #end td small{color:#5a5349}body.sumi #end td:first-child{color:#1f1d1d}body.sumi #end b{color:#a5341f}body.sumi #end a{color:#7a3a1c}body.sumi #end button{color:#2a2726;text-shadow:none}
+@media(max-width:700px){body.kg{--b:16px;--s:12.6px;--f:calc(var(--b)*2.94)}body.kg.long{--f:calc(var(--b)*2.06)}body.kg #word{right:24px;top:6vh}body.kg #cap{right:calc(24px + var(--f) + 14px);top:calc(6vh + .2em)}body.kg #say{left:20px;bottom:calc(9vh + 74px);line-height:2.1}body.kg #hint{left:20px;bottom:calc(9vh + 34px)}body.kg button#snd{right:16px;bottom:3vh}body.kg button#skip{right:74px;bottom:3vh}body.kg button#wb{left:16px;top:3vh}}
+@media(prefers-reduced-motion:reduce){body.kg #hint::before{animation:none!important}}
+
 /* 表紙：小さな副題を先に（右）、題をあとに（左）。角書きのように読みはじめ、余韻を題に残す */
 #cover{gap:26px}#cover p{order:-1;margin-top:.25em}
+
+/* 終わりの表が出たら、場面の言葉はすぐ退く */
+body:has(#end:not([hidden])) #say{opacity:0;transition:opacity .25s}
